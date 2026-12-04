@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Dark mode follows the "dark" class on <html> (set by the theme script). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens. Components use bg-page, text-ink, bg-card… so the theme
+   switch is one place. */
+:root {
+  --page: #ffffff;
+  --card: #ffffff;
+  --card-muted: #f6f7f9;
+  --ink: #1f2933;
+  --ink-muted: #616e7c;
+  --line: #dde2e8;
+  --brand: #e5322d;
+  --brand-ink: #c42722;
+  --brand-soft: #fdeceb;
+  --wallet: #1f2a37;
+  --wallet-ink: #ffffff;
+  --win: #0f7b4a;
+  --win-soft: #e3f4ec;
+  --warn: #9a3412;
+  --warn-soft: #fff1e6;
+}
+
+.dark {
+  --page: #0f141a;
+  --card: #18202a;
+  --card-muted: #1e2732;
+  --ink: #e8ecf1;
+  --ink-muted: #9aa5b1;
+  --line: #2c3644;
+  --brand: #ff4d47;
+  --brand-ink: #ff7a75;
+  --brand-soft: #3a1d1d;
+  --wallet: #232f3d;
+  --wallet-ink: #ffffff;
+  --win: #4ade80;
+  --win-soft: #15301f;
+  --warn: #fdba74;
+  --warn-soft: #3a2615;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-muted: var(--card-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-wallet: var(--wallet);
+  --color-wallet-ink: var(--wallet-ink);
+  --color-win: var(--win);
+  --color-win-soft: var(--win-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  /* System fonts: nothing to download on a slow connection. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Result animation: boxes wobble while the play is in flight, then the
+   result card pops in. Only when the player hasn't asked for less motion. */
+@keyframes box-wobble {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-6deg) translateY(-2px); }
+  75% { transform: rotate(6deg) translateY(-2px); }
+}
+@keyframes lid-open {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-10px) rotate(-18deg); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-wobble { animation: box-wobble 0.5s ease-in-out infinite; }
+  .anim-lid { animation: lid-open 0.35s ease-out forwards; }
+  .anim-reveal { animation: reveal 0.35s ease-out 0.25s both; }
+}

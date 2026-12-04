@@ -1,0 +1,19 @@
+node_modules/
+.DS_Store
+*.log
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/Flutter/Generated.xcconfig
+
+# Web build and test output
+web/.next/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo

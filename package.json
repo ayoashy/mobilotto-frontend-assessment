@@ -1,0 +1,20 @@
+{
+  "name": "mobilotto-play",
+  "private": true,
+  "description": "Lucky Box for players: Next.js web app, Flutter app and a mock API built from the Mobilotto contract.",
+  "scripts": {
+    "setup": "npm --prefix mock install && npm --prefix web install",
+    "dev": "node scripts/dev.mjs",
+    "mock": "npm --prefix mock start",
+    "web": "npm --prefix web run dev",
+    "test": "npm --prefix mock test && npm --prefix web test && (cd mobile && ../scripts/flutter.sh test)",
+    "e2e": "npm --prefix web run e2e",
+    "simulate": "npm --prefix mock run simulate",
+    "mobile": "bash scripts/mobile.sh",
+    "test:mobile": "cd mobile && ../scripts/flutter.sh test",
+    "demo": "node scripts/dev.mjs --prod"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "mobilotto-mock-api",
+  "private": true,
+  "type": "module",
+  "description": "Mock Mobilotto API built from the assessment contract. No runtime dependencies.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts",
+    "simulate": "node src/simulate.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
